@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PurpleStore | Lista Inteligente</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <header class="app-header">
+      <div class="brand">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="40" height="40" rx="12" fill="#7C3AED"/>
+          <path d="M12 14C12 12.8954 12.8954 12 14 12H26C27.1046 12 28 12.8954 28 14V26C28 27.1046 27.1046 28 26 28H14C12.8954 28 12 27.1046 12 26V14Z" stroke="white" stroke-width="2"/>
+          <path d="M17 12V10C17 8.34315 18.3431 7 20 7V7C21.6569 7 23 8.34315 23 10V12" stroke="white" stroke-width="2"/>
+          <path d="M18 20L20 22L24 18" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="brand-text">
+          <h1 id="list-title" title="Clique para editar o nome">Minha Lista</h1>
+          <span class="store-slogan">PurpleStore | Inteligente</span>
+        </div>
+      </div>
+      <div class="header-total">
+        <p>Total Estimado</p>
+        <h2 id="total-price">R$ 0,00</h2>
+      </div>
+    </header>
+
+    <main class="app-content">
+      <section class="form-section">
+        <form id="shopping-form">
+          <div class="input-field">
+            <label>Produto</label>
+            <input type="text" id="item-name" placeholder="O que vais comprar?" required>
+          </div>
+
+          <div class="row">
+            <div class="input-field">
+              <label>Qtd.</label>
+              <input type="number" id="item-quantity" value="1" min="1">
+            </div>
+            <div class="input-field">
+              <label>Preço Unitário</label>
+              <input type="text" id="item-price" placeholder="0,00">
+            </div>
+          </div>
+
+          <button type="submit" class="btn-add">Adicionar à Lista</button>
+        </form>
+      </section>
+
+      <section class="list-section">
+        <div class="list-info">
+          <span id="total-items">0 itens</span>
+          <button onclick="clearAll()" class="btn-clear">Limpar Tudo</button>
+        </div>
+        
+        <div class="scroll-area">
+          <ul id="shopping-list"></ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
